@@ -7,7 +7,6 @@ import {
   BarChart3,
   Brain,
   ShieldCheck,
-  Activity,
   Github,
   CheckCircle2,
 } from 'lucide-react';
@@ -48,7 +47,7 @@ const FEATURES = [
     icon: ShieldCheck,
     title: 'Practice that respects your privacy',
     description:
-      'No accounts, no telemetry, no servers between you and your data. Sessions live on your device and export with one click.',
+      'Your interviews are saved to your own password-protected account. Other users can\'t open them.',
   },
 ];
 
@@ -129,9 +128,9 @@ export default function Landing() {
             variants={fadeUp}
             className="mt-7 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[12.5px] text-ink-400"
           >
-            <span className="inline-flex items-center gap-1.5"><CheckCircle2 className="w-3.5 h-3.5 text-success-400" />No sign-up</span>
+            <span className="inline-flex items-center gap-1.5"><CheckCircle2 className="w-3.5 h-3.5 text-success-400" />Free account</span>
             <span className="inline-flex items-center gap-1.5"><CheckCircle2 className="w-3.5 h-3.5 text-success-400" />Live transcription</span>
-            <span className="inline-flex items-center gap-1.5"><CheckCircle2 className="w-3.5 h-3.5 text-success-400" />Bring-your-own AI key</span>
+            <span className="inline-flex items-center gap-1.5"><CheckCircle2 className="w-3.5 h-3.5 text-success-400" />No AI key needed</span>
           </motion.div>
         </motion.div>
 
@@ -275,46 +274,6 @@ export default function Landing() {
         </div>
       </section>
 
-      {/* ── Testimonials ────────────────────────────────────────── */}
-      <section className="relative py-20">
-        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-10">
-          <div className="grid md:grid-cols-3 gap-4">
-            {[
-              {
-                quote: 'It catches the things my friends are too polite to mention. Filler words, hand-wavy reasoning, the works.',
-                name:  'Anika R.',
-                role:  'New Grad SWE',
-              },
-              {
-                quote: 'I used InterPrep on the bus to onsites. The follow-up questions it generates are uncomfortably realistic.',
-                name:  'Devin P.',
-                role:  'Backend Engineer',
-              },
-              {
-                quote: 'Best part isn\'t the AI score — it\'s seeing my own transcript while listening back. Brutal in a good way.',
-                name:  'Mira S.',
-                role:  'MLE Candidate',
-              },
-            ].map((t, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-80px' }}
-                transition={{ duration: 0.5, delay: i * 0.05 }}
-                className="glass rounded-2xl p-6"
-              >
-                <Activity className="w-4 h-4 text-brand-300 mb-3" />
-                <p className="text-[14px] text-ink-100 leading-relaxed">&ldquo;{t.quote}&rdquo;</p>
-                <div className="mt-4 text-[12px] text-ink-300">
-                  <span className="text-ink-100 font-medium">{t.name}</span> · {t.role}
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* ── CTA ─────────────────────────────────────────────────── */}
       <section className="relative py-24">
         <div className="max-w-[1100px] mx-auto px-4 sm:px-6 lg:px-10">
@@ -324,7 +283,7 @@ export default function Landing() {
               Ready when you are.
             </h2>
             <p className="mt-3 text-[15px] text-ink-300 max-w-xl mx-auto leading-relaxed">
-              Start with one warm-up question. You can always quit. Nothing to install. Nothing to log into.
+              Start with one warm-up question. You can always quit. Nothing to install, just a free account.
             </p>
             <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
               <Link to="/practice">
